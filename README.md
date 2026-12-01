@@ -10,7 +10,7 @@ This project aims to apply supervised machine learning (regression) techniques t
 **Target (Output):** Total number of rented bicycles (cnt)  
 
 **Features (Input):**  
-* season: Season (1: Spring, 2: Summer, 3: Fall, 4: Winter)
+* season: Season (1: Winter, 2: Spring, 3: Summer, 4: Fall)
 * yr: Year (0: 2011, 1: 2012)
 * mnth: Month (1–12)
 * hr: Hour of the day (0–23)
@@ -50,7 +50,17 @@ The project follows a structured machine learning workflow:
 
 
 ## Key Findings 
+**Demand follows the seasons:** Average hourly rentals are lowest in winter (about 111) and highest in summer (about 236), a difference of more than double. Spring (about 208) and fall (about 199) fall in between, with spring slightly higher than fall. The monthly chart shows the same shape, with rentals climbing from January to a plateau from June to September and then falling toward December. This indicates that Riding clearly increases in warmer days.  
 
+**The hour of day is the strongest pattern, and it depends on the type of day:** Across all days, rentals bottom out at about 6 per hour at 4 a.m., rise to a morning peak of about 359 at 8 a.m., and reach the day's highest point of about 461 at 5 p.m., with 6 p.m. close behind at about 426. That's roughly a 70-fold difference between the quietest and busiest hours. Splitting by working day shows why there are two peaks. On working days there are two sharp commuter peaks (about 480 at 8 a.m. and about 525 at 5 p.m.), while on non-working days there is a single smooth midday hump peaking at about 370 around 1 p.m., typical of leisure riding. In other words, the same hour can mean very different demand depending on the type of day. 
+
+**Demand grew from 2011 to 2012:** Average hourly rentals rose from about 144 in 2011 to about 235 in 2012, an increase of roughly 63%. This points to rising demand for the service.
+
+**Holiday has a modest effect, and day of the week has almost none:** Average rentals on holidays (about 157) are lower than on regular days (about 190), which fits the loss of commuter trips. The weekday chart is almost flat, between about 178 and 197, so day of the week alone carries little information.
+
+* The pairwise plots show high multicollinearity between normalized temperature (temp) and normalized feeling temperature (atemp). The two form an almost perfect diagonal line, with a correlation of about 0.99, so they carry nearly identical information. Keeping both would feed the models redundant input, which is why they were later combined into a single temp_avg feature. The target variable, cnt, has a right-skewed distribution. Most hours have low to moderate rentals, with a median of about 142, while a long tail of very busy hours reaches up to 977 and pulls the mean up to about 189. To address this, cnt was transformed with a logarithmic function to reduce the skewness. However, the models performed worse on the log-transformed target than on the original target. This shows that reducing the skewness of the target does not always improve machine learning performance, so the original scale was kept for modeling.
+
+* Most relationships between the numerical variables and rentals are non-linear. Rentals tend to rise with temperature and fall with humidity and wind speed, but the points form wide, irregular clouds instead of clean straight lines, so no single numeric feature explains demand on its own. The model results reflect this. Linear regression, which can only fit a straight-line relationship, performed worst, with an RMSE of 122.55 and an R² of 0.511. Models that can capture non-linear patterns did progressively better: SVR reached an RMSE of 96.67 and an R² of 0.696, and KNN reached 65.28 and 0.861. Random Forest performed best, with an RMSE of 44.23 and an R² of 0.936, cutting the error by about 64% relative to linear regression. This supports the observation from the EDA that demand depends on non-linear effects and feature interactions, which tree-based models handle well.
 
 
 ## Tech Stack
