@@ -67,7 +67,7 @@ The project follows a structured machine learning workflow:
 Programming Language: Python  
 Libraries: NumPy, Pandas, Matplotlib, Seaborn  
 Machine Learning: Scikit-Learn  
-Model Used: Linear Regression, KNN, Support Vector Machine, Random Forest
+Model Used: Linear Regression, KNN, Support Vector Machine, Random Forest  
 Environment: Jupyter Notebook
 
 
