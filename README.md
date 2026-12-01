@@ -23,3 +23,41 @@ This project aims to apply supervised machine learning (regression) techniques t
 * hum: Normalized humidity
 * windspeed: Normalized wind speed
 
+## Excluded variables  
+* instant: Record index, excluded because it does not provide meaningful predictive information
+* dteday: Date column, excluded after extracting relevant temporal information where necessary
+* casual: Number of rentals by casual users
+* registered: Number of rentals by registered users
+
+The variables casual and registered are excluded because their sum directly determines the target variable (cnt). Including them would introduce target leakage and result in an unrealistic assessment of model performance.  
+
+## Data Source  
+* Dataset Name: Bike Sharing Dataset
+* Source: UCI Machine Learning Repository
+* Author: Hadi Fanaee-T
+* Institution: Laboratory of Artificial Intelligence and Decision Support (LIAAD), University of Porto
+* Year: 2013
+* Reference: https://doi.org/10.24432/C5W894
+
+## Methodology
+The project follows a structured machine learning workflow:
+* Data Overview and Collection
+* Data Preprocessing
+* Exploratory Data Analysis (EDA)
+* Feature Engineering and Selection
+* Model Evaluation and Comparison
+* Model Selection
+
+
+## Key Findings 
+
+
+
+## Tech Stack
+Programming Language: Python  
+Libraries: NumPy, Pandas, Matplotlib, Seaborn  
+Machine Learning: Scikit-Learn  
+Model Used: Linear Regression, KNN, Support Vector Machine, Random Forest
+Environment: Jupyter Notebook
+
+
