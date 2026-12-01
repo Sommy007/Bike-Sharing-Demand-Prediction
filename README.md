@@ -1,2 +1,25 @@
-# Bike-Sharing-Demand-Prediction
-City-wide bicycle rentals fluctuate heavily with commuting schedules, seasonal shifts, and changing weather conditions. Drawing on two years of Capital Bikeshare data (2011–2012)—comprising 17,379 hourly records and 13 multivariate features, this analysis leverages regression modeling to quantify and forecast hourly ridership patterns.
+# Project Overview  
+Bike-sharing systems have become an important component of modern urban transportation, providing an affordable, convenient, and environmentally friendly alternative to traditional transportation methods. These systems allow users to rent bicycles from one location and return them to another, making them particularly useful for short-distance travel and daily commuting. However, predicting bike rental demand can be challenging because the number of rentals is influenced by several factors, including weather conditions, temperature, humidity, season, time of day, and day of the week.  
+Bike rental demand varies depending on temporal and environmental conditions. For instance, rental activity may increase during favorable weather conditions, peak commuting hours, and certain seasons, while adverse weather conditions and holidays may influence rental patterns differently. Understanding these relationships is important for bike-sharing operators to manage bicycle availability, improve resource allocation, and provide efficient services to users.  
+This project leverages machine learning techniques to predict the total number of rented bicycles based on historical bike-sharing data from the Capital Bikeshare system in Washington, D.C., USA. By developing and evaluating regression models using the Bike Sharing Dataset, the project investigates how temporal, seasonal, and environmental factors influence bike rental demand. The results aim to demonstrate how data-driven approaches can support demand forecasting, improve operational planning, optimize bicycle distribution, and enhance the overall efficiency of bike-sharing systems.  
+
+## Project Goal  
+This project aims to apply supervised machine learning (regression) techniques to predict the hourly number of rented bikes from weather, seasonal and calendar information.  
+
+## Variables  
+**Target (Output):** Total number of rented bicycles (cnt)  
+
+**Features (Input):**  
+* season: Season (1: Spring, 2: Summer, 3: Fall, 4: Winter)
+* yr: Year (0: 2011, 1: 2012)
+* mnth: Month (1–12)
+* hr: Hour of the day (0–23)
+* holiday: Whether the day is a holiday
+* weekday: Day of the week (0–6)
+* workingday: Whether the day is a working day
+* weathersit: Weather situation (1–4)
+* temp: Normalized temperature
+* atemp: Normalized feeling temperature
+* hum: Normalized humidity
+* windspeed: Normalized wind speed
+
